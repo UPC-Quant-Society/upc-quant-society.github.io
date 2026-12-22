@@ -180,3 +180,31 @@ export function getAlternatePath(lang: Lang, slug?: string) {
   const pair = routePairs.find((item) => item[lang] === slug);
   return pair ? `/${other}/${pair[other]}/` : `/${other}/`;
 }
+
+// Holding page shown while the new website is being built.
+export const standby = {
+  ca: {
+    title: 'Estem preparant una cosa nova',
+    description:
+      'La web de la UPC Quant Society està en obres. Mentrestant, ens pots escriure a quantsociety.upc@gmail.com.',
+    society: 'Associació d’estudiants de la Universitat Politècnica de Catalunya',
+    heading: 'Estem preparant una cosa nova.',
+    lead: 'Estem refent la web de zero. Els projectes, les sessions i la biblioteca hi tornaran aviat. Mentrestant, escriu-nos.',
+    contact: 'Contacte',
+    email: 'Correu',
+    code: 'Codi',
+    membership: 'Ingrés',
+  },
+  en: {
+    title: 'Something new is on its way',
+    description:
+      'The UPC Quant Society website is being rebuilt. In the meantime, write to us at quantsociety.upc@gmail.com.',
+    society: 'Student association of the Universitat Politècnica de Catalunya',
+    heading: 'Something new is on its way.',
+    lead: 'We are rebuilding the website from scratch. Projects, sessions and the library will be back on it soon. Until then, write to us.',
+    contact: 'Contact',
+    email: 'Email',
+    code: 'Code',
+    membership: 'Membership',
+  },
+} satisfies Record<Lang, Record<string, string>>;

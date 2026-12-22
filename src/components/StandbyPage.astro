@@ -1,0 +1,248 @@
+---
+import '../styles/global.css';
+import { applicationsOpen, contactEmail, githubUrl, membershipFormUrl, standby, ui, type Lang } from '../data/site';
+
+type Props = {
+  lang: Lang;
+};
+
+const { lang } = Astro.props;
+const t = standby[lang];
+const other: Lang = lang === 'ca' ? 'en' : 'ca';
+const canonical = new URL(`/${lang}/`, Astro.site);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:title" content="UPC Quant Society" />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ca" href={new URL('/ca/', Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL('/en/', Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/en/', Astro.site)} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <title>UPC Quant Society | {t.title}</title>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <p class="name">
+          <img src="/favicon.svg" width="28" height="28" alt="" />
+          <span>UPC Quant Society</span>
+        </p>
+        <a class="language" href={`/${other}/`} hreflang={other} lang={other}>{ui[lang].languageName}</a>
+      </header>
+
+      <main>
+        <p class="society">{t.society}</p>
+        <h1>{t.heading}</h1>
+        <p class="lead">{t.lead}</p>
+
+        <section aria-labelledby="contact">
+          <h2 id="contact">{t.contact}</h2>
+          <dl>
+            <div>
+              <dt>{t.email}</dt>
+              <dd><a href={`mailto:${contactEmail}`}>{contactEmail}</a></dd>
+            </div>
+            <div>
+              <dt>{t.code}</dt>
+              <dd><a href={githubUrl} rel="noreferrer">github.com/UPC-Quant-Society</a></dd>
+            </div>
+            {applicationsOpen && (
+              <div>
+                <dt>{t.membership}</dt>
+                <dd><a href={membershipFormUrl} rel="noreferrer">{ui[lang].apply}</a></dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      </main>
+
+      <footer>
+        <p>{ui[lang].notAdvice}</p>
+        <p class="data">
+          <span>© {new Date().getFullYear()} UPC Quant Society</span>
+          <span>41.3894° N, 2.1133° E</span>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    width: min(1180px, calc(100% - 64px));
+    min-height: 100svh;
+    margin: 0 auto;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 28px;
+    border-bottom: 1px solid rgba(21, 23, 28, 0.1);
+  }
+
+  .name {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .name img {
+    display: block;
+    border-radius: 50%;
+  }
+
+  .language {
+    color: #5d6066;
+    font-size: 15px;
+  }
+
+  a:hover,
+  .language:hover {
+    color: var(--accent);
+  }
+
+  main {
+    align-self: center;
+    max-width: 760px;
+    padding-block: clamp(72px, 14vh, 160px);
+    animation: reveal 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .society {
+    margin: 0 0 28px;
+    color: #5d6066;
+    font-size: 15px;
+  }
+
+  h1 {
+    margin: 0 0 28px;
+    font-size: clamp(2.3rem, 5.6vw, 4.6rem);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 34em;
+    margin: 0 0 clamp(56px, 9vh, 96px);
+    font-size: clamp(17px, 1.6vw, 19px);
+    font-weight: 300;
+    line-height: 1.65;
+  }
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  dl {
+    margin: 0;
+    border-top: 1px solid rgba(21, 23, 28, 0.1);
+  }
+
+  dl div {
+    display: grid;
+    grid-template-columns: 9rem 1fr;
+    gap: 24px;
+    padding-block: 14px;
+    border-bottom: 1px solid rgba(21, 23, 28, 0.1);
+  }
+
+  dt {
+    color: #5d6066;
+    font-weight: 300;
+  }
+
+  dd {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  dd a {
+    color: var(--accent);
+  }
+
+  dd a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  footer {
+    display: grid;
+    gap: 8px;
+    padding-block: 28px;
+    border-top: 1px solid rgba(21, 23, 28, 0.1);
+    color: #5d6066;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  footer p {
+    max-width: 60em;
+    margin: 0;
+  }
+
+  .data {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  }
+
+  @media (max-width: 680px) {
+    .page {
+      width: calc(100% - 40px);
+    }
+
+    header {
+      padding-block: 20px;
+    }
+
+    dl div {
+      grid-template-columns: 1fr;
+      gap: 2px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    main {
+      animation: none;
+    }
+  }
+</style>
