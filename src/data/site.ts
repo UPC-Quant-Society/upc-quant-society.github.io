@@ -5,6 +5,8 @@ export const membershipFormUrl = 'https://forms.gle/F4HjVPGyjdFAhqb58';
 // Switch to false when the intake closes: the home page shows the closed state instead.
 export const applicationsOpen = false;
 export const githubUrl = 'https://github.com/UPC-Quant-Society';
+export const instagramUrl = 'https://www.instagram.com/quantsociety.upc/';
+export const linkedinUrl = 'https://www.linkedin.com/company/upc-quant-society/';
 
 export const routePairs = [
   { ca: 'projectes', en: 'projects' },
@@ -184,27 +186,23 @@ export function getAlternatePath(lang: Lang, slug?: string) {
 // Holding page shown while the new website is being built.
 export const standby = {
   ca: {
-    title: 'Estem preparant una cosa nova',
+    title: 'Estem preparant alguna cosa gran',
     description:
-      'La web de la UPC Quant Society està en obres. Mentrestant, ens pots escriure a quantsociety.upc@gmail.com.',
+      'Estem fent uns retocs a la web de la UPC Quant Society. Tot el contingut tornarà aviat.',
     society: 'Associació d’estudiants de la Universitat Politècnica de Catalunya',
-    heading: 'Estem preparant una cosa nova.',
-    lead: 'Estem refent la web de zero. Els projectes, les sessions i la biblioteca hi tornaran aviat. Mentrestant, escriu-nos.',
+    heading: 'Estem preparant alguna cosa gran.',
+    lead: 'Estem fent uns retocs. Tot el contingut tornarà aviat.',
     contact: 'Contacte',
     email: 'Correu',
-    code: 'Codi',
-    membership: 'Ingrés',
   },
   en: {
-    title: 'Something new is on its way',
+    title: 'Something big is coming',
     description:
-      'The UPC Quant Society website is being rebuilt. In the meantime, write to us at quantsociety.upc@gmail.com.',
+      'We are making a few changes to the UPC Quant Society website. All the content will be back soon.',
     society: 'Student association of the Universitat Politècnica de Catalunya',
-    heading: 'Something new is on its way.',
-    lead: 'We are rebuilding the website from scratch. Projects, sessions and the library will be back on it soon. Until then, write to us.',
+    heading: 'Something big is coming.',
+    lead: 'We are making a few changes. All the content will be back soon.',
     contact: 'Contact',
     email: 'Email',
-    code: 'Code',
-    membership: 'Membership',
   },
 } satisfies Record<Lang, Record<string, string>>;
