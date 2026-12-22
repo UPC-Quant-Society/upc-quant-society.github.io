@@ -5,6 +5,8 @@ export const membershipFormUrl = 'https://forms.gle/F4HjVPGyjdFAhqb58';
 // Switch to false when the intake closes: the home page shows the closed state instead.
 export const applicationsOpen = false;
 export const githubUrl = 'https://github.com/UPC-Quant-Society';
+export const instagramUrl = 'https://www.instagram.com/quantsociety.upc/';
+export const linkedinUrl = 'https://www.linkedin.com/company/upc-quant-society/';
 
 export const routePairs = [
   { ca: 'projectes', en: 'projects' },
@@ -180,3 +182,27 @@ export function getAlternatePath(lang: Lang, slug?: string) {
   const pair = routePairs.find((item) => item[lang] === slug);
   return pair ? `/${other}/${pair[other]}/` : `/${other}/`;
 }
+
+// Holding page shown while the new website is being built.
+export const standby = {
+  ca: {
+    title: 'Estem preparant alguna cosa gran',
+    description:
+      'Estem fent uns retocs a la web de la UPC Quant Society. Tot el contingut tornarà aviat.',
+    society: 'Associació d’estudiants de la Universitat Politècnica de Catalunya',
+    heading: 'Estem preparant alguna cosa gran.',
+    lead: 'Estem fent uns retocs. Tot el contingut tornarà aviat.',
+    contact: 'Contacte',
+    email: 'Correu',
+  },
+  en: {
+    title: 'Something big is coming',
+    description:
+      'We are making a few changes to the UPC Quant Society website. All the content will be back soon.',
+    society: 'Student association of the Universitat Politècnica de Catalunya',
+    heading: 'Something big is coming.',
+    lead: 'We are making a few changes. All the content will be back soon.',
+    contact: 'Contact',
+    email: 'Email',
+  },
+} satisfies Record<Lang, Record<string, string>>;
